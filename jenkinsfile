@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone') {
+            steps {
+                git branch: 'main', url: 'https://github.com/Akshitha224/devops_cicd_prjct.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'docker build -t myapp .'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh 'docker stop myapp || true'
+                sh 'docker rm myapp || true'
+                sh 'docker run -d -p 80:5000 --name myapp myapp'
+            }
+        }
+    }
+}
